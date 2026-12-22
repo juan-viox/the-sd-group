@@ -363,13 +363,53 @@ function init(){
      in one place. analytics.js remembers which campaign first brought this
      person to the site and which one brought them back the day they filled
      the form in, which is what lets a lead be traced to the email or the
-     postcard that produced it weeks later. */
+     postcard that produced it weeks later.
+
+     IMPORTANT: the CRM's public lead API accepts exactly eight fields
+     (name, email, phone, preferred_language, interest, message, source,
+     company) and SILENTLY DROPS anything else. A nested attribution object
+     posts fine, returns 200, and then vanishes. So the campaign is folded
+     into source and message, which are fields the API keeps.
+
+     source carries a short tag because that is the column that sorts and
+     filters in a CRM list view. message carries the detail, and only when
+     there is a campaign, so ordinary organic leads stay clean. */
   function submitLead(payload){
     var body = {};
     var k;
     for (k in payload){ if (Object.prototype.hasOwnProperty.call(payload, k)) body[k] = payload[k]; }
+
     try {
-      if (typeof window.sdgAttribution === 'function') body.attribution = window.sdgAttribution();
+      var a = (typeof window.sdgAttribution === 'function') ? window.sdgAttribution() : null;
+      /* Only annotate when the visit actually came from somewhere. A direct
+         visit has nothing to say, and stamping every ordinary lead with
+         "direct/none" would just add noise to the field she reads. */
+      var meaningful = a && (a.first_campaign ||
+        (a.first_medium && a.first_medium !== 'none' && a.first_medium !== 'direct'));
+      if (meaningful){
+        var chan = [a.first_source, a.first_medium].filter(Boolean).join('/');
+
+        var parts = [body.source || 'site'];
+        if (a.first_campaign) parts.push(a.first_campaign);
+        if (chan && chan !== a.first_campaign) parts.push(chan);
+        body.source = parts.join(' \u00b7 ').slice(0, 200);
+
+        var lines = ['[ campaign ]'];
+        if (a.first_campaign) lines.push('Campaign: ' + a.first_campaign);
+        lines.push('Channel: ' + (chan || 'direct'));
+        if (a.first_content) lines.push('Variant: ' + a.first_content);
+        if (a.first_seen){
+          lines.push('First visit: ' + a.first_seen.slice(0, 10) +
+                     ', landed on ' + (a.first_landing || '/'));
+        }
+        if (a.last_campaign && a.last_campaign !== a.first_campaign){
+          lines.push('Came back via: ' + a.last_campaign);
+        }
+        lines.push('Submitted from: ' + a.page + ' (' + String(a.lang || 'en').toUpperCase() + ')');
+
+        var msg = (body.message == null ? '' : String(body.message));
+        body.message = (msg + (msg ? '\n\n' : '') + lines.join('\n')).slice(0, 4000);
+      }
     } catch (e) {}
 
     return fetch(SDG_LEADS_ENDPOINT, {
