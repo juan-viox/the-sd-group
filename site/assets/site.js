@@ -359,6 +359,34 @@ function init(){
     el.hidden = false;
   }
 
+  /* Reads the "how did you find me" answer off a form. The visitor's own
+     answer is the most accurate attribution input at this scale, and it is
+     the one that disagrees with the tracking in the interesting cases: the
+     click came from a search ad, but they came because a neighbour said so.
+     The label is read from data-en so the CRM gets one consistent wording
+     whichever language the visitor filled the form in. */
+  function heardFrom(form){
+    var out = {};
+    if (!form) return out;
+    var sel = form.querySelector('[name="heard"]');
+    if (!sel) return out;
+    var slug = (sel.value || '').trim();
+    if (!slug) return out;
+    var label = slug;
+    try {
+      var opt = sel.options[sel.selectedIndex];
+      label = (opt && (opt.getAttribute('data-en') || opt.textContent) || slug).trim();
+    } catch (e) {}
+    if (slug === 'other'){
+      var other = form.querySelector('[name="heard_other"]');
+      var txt = other ? (other.value || '').trim() : '';
+      if (txt) label = txt;
+    }
+    out.heard = slug;
+    out.heard_label = label.slice(0, 120);
+    return out;
+  }
+
   /* Every lead form funnels through here, so campaign attribution is attached
      in one place. analytics.js remembers which campaign first brought this
      person to the site and which one brought them back the day they filled
@@ -368,33 +396,50 @@ function init(){
      IMPORTANT: the CRM's public lead API accepts exactly eight fields
      (name, email, phone, preferred_language, interest, message, source,
      company) and SILENTLY DROPS anything else. A nested attribution object
-     posts fine, returns 200, and then vanishes. So the campaign is folded
-     into source and message, which are fields the API keeps.
+     posts fine, returns 200, and then vanishes. So both the campaign and
+     the visitor's own answer are folded into source and message, which are
+     fields the API keeps. Any other key is stripped here on purpose rather
+     than left to disappear server side where nobody would notice.
 
-     source carries a short tag because that is the column that sorts and
-     filters in a CRM list view. message carries the detail, and only when
-     there is a campaign, so ordinary organic leads stay clean. */
+     source carries short tags because that is the column that sorts and
+     filters in a CRM list view. message carries the detail. Both stay off
+     an ordinary organic lead that has nothing to report. */
   function submitLead(payload){
     var body = {};
     var k;
     for (k in payload){ if (Object.prototype.hasOwnProperty.call(payload, k)) body[k] = payload[k]; }
 
+    /* Not API fields. Pull them off the body before anything can post them. */
+    var heard = body.heard;
+    var heardLabel = body.heard_label;
+    delete body.heard;
+    delete body.heard_label;
+
+    /* Read attribution in its own try so a failure here cannot also throw
+       away the self-reported answer, which does not depend on it. */
+    var a = null;
+    try { if (typeof window.sdgAttribution === 'function') a = window.sdgAttribution(); } catch (e) {}
+
     try {
-      var a = (typeof window.sdgAttribution === 'function') ? window.sdgAttribution() : null;
-      /* Only annotate when the visit actually came from somewhere. A direct
-         visit has nothing to say, and stamping every ordinary lead with
-         "direct/none" would just add noise to the field she reads. */
+      /* Only annotate the campaign when the visit actually came from
+         somewhere. A direct visit has nothing to say, and stamping every
+         ordinary lead with "direct/none" would add noise to the field she
+         reads. The self-reported answer is kept whatever the channel. */
       var meaningful = a && (a.first_campaign ||
         (a.first_medium && a.first_medium !== 'none' && a.first_medium !== 'direct'));
-      if (meaningful){
-        var chan = [a.first_source, a.first_medium].filter(Boolean).join('/');
+      var chan = a ? [a.first_source, a.first_medium].filter(Boolean).join('/') : '';
 
-        var parts = [body.source || 'site'];
+      var parts = [body.source || 'site'];
+      if (heard) parts.push('said:' + heard);
+      if (meaningful){
         if (a.first_campaign) parts.push(a.first_campaign);
         if (chan && chan !== a.first_campaign) parts.push(chan);
-        body.source = parts.join(' \u00b7 ').slice(0, 200);
+      }
+      if (parts.length > 1) body.source = parts.join(' \u00b7 ').slice(0, 200);
 
-        var lines = ['[ campaign ]'];
+      var lines = [];
+      if (heardLabel) lines.push('They said: ' + heardLabel);
+      if (meaningful){
         if (a.first_campaign) lines.push('Campaign: ' + a.first_campaign);
         lines.push('Channel: ' + (chan || 'direct'));
         if (a.first_content) lines.push('Variant: ' + a.first_content);
@@ -405,10 +450,12 @@ function init(){
         if (a.last_campaign && a.last_campaign !== a.first_campaign){
           lines.push('Came back via: ' + a.last_campaign);
         }
-        lines.push('Submitted from: ' + a.page + ' (' + String(a.lang || 'en').toUpperCase() + ')');
-
+      }
+      if (lines.length){
+        if (a) lines.push('Submitted from: ' + a.page + ' (' + String(a.lang || 'en').toUpperCase() + ')');
         var msg = (body.message == null ? '' : String(body.message));
-        body.message = (msg + (msg ? '\n\n' : '') + lines.join('\n')).slice(0, 4000);
+        body.message = (msg + (msg ? '\n\n' : '') +
+          '[ where this lead came from ]\n' + lines.join('\n')).slice(0, 4000);
       }
     } catch (e) {}
 
@@ -446,6 +493,7 @@ function init(){
       var original = btn.textContent;
       btn.disabled = true;
       btn.textContent = isEs() ? 'Enviando…' : 'Sending…';
+      var hf = heardFrom(form);
       submitLead({
         name: name,
         email: email,
@@ -454,6 +502,8 @@ function init(){
         interest: (form.querySelector('[name="interest"]') || {}).value || null,
         message: (form.querySelector('[name="message"]') || {}).value || null,
         source: 'contact-form',
+        heard: hf.heard,
+        heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
       }).then(function(){
         setStatus(form, isEs() ? 'Gracias · te respondo pronto.' : "Thank you · I'll be in touch.", 'success');
@@ -569,6 +619,7 @@ function init(){
       var original = btn.textContent;
       btn.disabled = true;
       btn.textContent = isEs() ? 'Enviando…' : 'Sending…';
+      var hf = heardFrom(form);
       submitLead({
         name: name,
         email: email,
@@ -577,6 +628,8 @@ function init(){
         interest: 'Home search',
         message: (form.querySelector('[name="message"]') || {}).value || null,
         source: 'home-search',
+        heard: hf.heard,
+        heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
       }).then(function(){
         setStatus(form, isEs() ? 'Gracias · Sarah te preparará una lista pronto.' : "Thank you · Sarah will build your shortlist soon.", 'success');
@@ -609,6 +662,7 @@ function init(){
       var original = btn.textContent;
       btn.disabled = true;
       btn.textContent = isEs() ? 'Enviando…' : 'Sending…';
+      var hf = heardFrom(form);
       submitLead({
         name: name,
         email: email,
@@ -617,6 +671,8 @@ function init(){
         interest: 'Home valuation',
         message: (isEs() ? 'Solicitud de valuación para: ' : 'Home valuation request for: ') + address.trim(),
         source: 'home-evaluation',
+        heard: hf.heard,
+        heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
       }).then(function(){
         setStatus(form, isEs() ? 'Gracias · Sarah preparará tu evaluación y te contactará.' : "Thank you · Sarah will prepare your valuation and reach out.", 'success');
@@ -666,6 +722,24 @@ function init(){
       });
     });
   }
+
+  /* ---------- "HOW DID YOU FIND ME" FREE TEXT ---------- */
+  document.querySelectorAll('select[name="heard"]').forEach(function(sel){
+    var form = sel.form || sel.closest('form');
+    if (!form) return;
+    var wrap = form.querySelector('[data-heard-other]');
+    if (!wrap) return;
+    function sync(){
+      var on = sel.value === 'other';
+      wrap.hidden = !on;
+      if (!on){
+        var i = wrap.querySelector('input');
+        if (i) i.value = '';
+      }
+    }
+    sel.addEventListener('change', sync);
+    sync();
+  });
 
   /* ---------- SMOOTH SCROLL (in-page anchors only) ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function(a){

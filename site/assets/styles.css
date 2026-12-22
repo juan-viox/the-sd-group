@@ -332,6 +332,7 @@ html[lang="es"] [data-en]:not([data-es]).block{display:none}
 .contact__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:540px){.contact__row{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.field[hidden]{display:none}
 .field label{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--dim);font-weight:500}
 .field input,.field textarea,.field select{width:100%;padding:14px 0;background:transparent;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font-size:15px;font-family:var(--ff-body);transition:border-color .4s var(--ease)}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-bottom-color:var(--champagne)}
