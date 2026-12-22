@@ -359,13 +359,34 @@ function init(){
     el.hidden = false;
   }
 
+  /* Every lead form funnels through here, so campaign attribution is attached
+     in one place. analytics.js remembers which campaign first brought this
+     person to the site and which one brought them back the day they filled
+     the form in, which is what lets a lead be traced to the email or the
+     postcard that produced it weeks later. */
   function submitLead(payload){
+    var body = {};
+    var k;
+    for (k in payload){ if (Object.prototype.hasOwnProperty.call(payload, k)) body[k] = payload[k]; }
+    try {
+      if (typeof window.sdgAttribution === 'function') body.attribution = window.sdgAttribution();
+    } catch (e) {}
+
     return fetch(SDG_LEADS_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(body)
     }).then(function(res){
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      try {
+        if (typeof window.sdgTrack === 'function'){
+          window.sdgTrack('generate_lead', {
+            form_source: (payload && payload.source) || 'unknown',
+            interest: (payload && payload.interest) || '',
+            page: location.pathname
+          });
+        }
+      } catch (e) {}
       return res;
     });
   }
@@ -420,6 +441,17 @@ function init(){
       a.setAttribute('href', explicit || kwBase);
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
+      a.addEventListener('click', function(){
+        try {
+          if (typeof window.sdgTrack === 'function'){
+            window.sdgTrack('kw_search_click', {
+              scoped: this.getAttribute('data-kw-url') ? 'town' : 'county',
+              label: (this.textContent || '').trim().slice(0, 60),
+              page: location.pathname
+            });
+          }
+        } catch (e) {}
+      });
     });
   }
 
