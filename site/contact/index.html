@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script src="/assets/analytics.js?v=20261223"></script>
+  <script src="/assets/analytics.js?v=20261224"></script>
   <title data-en="Contact · The SD Group · Sarah De Jesus" data-es="Contacto · The SD Group · Sarah De Jesus">Contact · The SD Group · Sarah De Jesus</title>
   <meta name="description" content="Contact Sarah De Jesus, bilingual REALTOR® at Keller Williams Village Square, Ridgewood. Mobile, office, email, and 24/7 bilingual voice concierge." />
   <meta name="theme-color" content="#141414" />
@@ -88,7 +88,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css?v=20261223" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261224" />
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
@@ -177,6 +177,26 @@
             <label for="f-message" data-en="Message" data-es="Mensaje">Message</label>
             <textarea id="f-message" name="message" rows="4"></textarea>
           </div>
+          <div class="field">
+            <label for="f-heard" data-en="How did you find me?" data-es="¿Cómo me encontraste?">How did you find me?</label>
+            <select id="f-heard" name="heard">
+              <option value="" data-en="Select one (optional)" data-es="Selecciona una (opcional)">Select one (optional)</option>
+              <option value="referral" data-en="A friend or family member" data-es="Un amigo o familiar">A friend or family member</option>
+              <option value="know-sarah" data-en="I already know Sarah" data-es="Ya conozco a Sarah">I already know Sarah</option>
+              <option value="search" data-en="Google or a web search" data-es="Google o una búsqueda">Google or a web search</option>
+              <option value="instagram" data-en="Instagram" data-es="Instagram">Instagram</option>
+              <option value="facebook" data-en="Facebook" data-es="Facebook">Facebook</option>
+              <option value="listing-site" data-en="Zillow or Realtor.com" data-es="Zillow o Realtor.com">Zillow or Realtor.com</option>
+              <option value="mail" data-en="Something in the mail" data-es="Algo que llegó por correo">Something in the mail</option>
+              <option value="email" data-en="An email from Sarah" data-es="Un correo de Sarah">An email from Sarah</option>
+              <option value="sign" data-en="A sign in a yard" data-es="Un letrero en un jardín">A sign in a yard</option>
+              <option value="other" data-en="Something else" data-es="Otra cosa">Something else</option>
+            </select>
+          </div>
+          <div class="field" data-heard-other hidden>
+            <label for="f-heard-other" data-en="Tell me more" data-es="Cuéntame más">Tell me more</label>
+            <input id="f-heard-other" name="heard_other" type="text" maxlength="120" data-en-placeholder="Where exactly?" data-es-placeholder="¿Dónde exactamente?" placeholder="Where exactly?" />
+          </div>
           <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn--solid contact__submit" data-en="Send message" data-es="Enviar mensaje">Send message</button>
         </form>
@@ -207,7 +227,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="/assets/partials.js?v=20261223"></script>
-  <script src="/assets/site.js?v=20261223"></script>
+  <script src="/assets/partials.js?v=20261224"></script>
+  <script src="/assets/site.js?v=20261224"></script>
 </body>
 </html>
