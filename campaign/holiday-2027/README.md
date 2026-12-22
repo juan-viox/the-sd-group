@@ -6,6 +6,7 @@
 |---|---|
 | `email-en.html` | Holiday email, English. Paste into the email platform as a custom HTML template. |
 | `email-es.html` | Same email, Spanish. Send as a separate campaign to the Spanish preference segment. |
+| `instagram-holiday.md` | Holiday post for Instagram, English and Spanish captions, ready to paste. |
 
 Both files are standalone. They use table based layout and inline styles so they
 render correctly in Outlook, Gmail, Apple Mail and on phones.
@@ -45,8 +46,17 @@ The footer carries the brokerage name, New Jersey license number, physical posta
 address, Equal Housing Opportunity and the unsubscribe link. Do not remove any of
 these. The postal address and working unsubscribe are required by CAN-SPAM.
 
-## Audience
+## Audience and tone
 
-Send only to people with an existing relationship: past clients, sphere, website form
-submissions, open house sign ins. Do not send to a purchased or appended homeowner
-list. See the campaign plan for why and for what to do instead.
+The email is written as an **introduction**, not a thank you. It works for people who
+have never met Sarah, which is most of the list. It does not thank anyone for trust or
+referrals they have not given.
+
+The **gratitude** version of this message lives in `instagram-holiday.md` instead. On
+Instagram her followers already know her, so thanking them is true there.
+
+One thing that is independent of the wording: how the list is sourced. Public property
+records carry no email addresses, and buying appended emails to send to strangers
+breaks the acceptable use policy at HubSpot, Mailchimp, Klaviyo and Constant Contact,
+and puts the sending reputation of thesdgroup.co at risk for her real client mail.
+Direct mail reaches those homeowners without that exposure. See the campaign plan.
