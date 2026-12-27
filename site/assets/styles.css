@@ -479,3 +479,13 @@ footer{background:var(--deep-ink);color:rgba(245,241,234,0.7);padding:80px 0 40p
 .town__schools li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--champagne)}
 .town__body .btn{margin-top:26px}
 .town__cta-lead{margin-top:14px;font-family:var(--ff-display);font-style:italic;font-weight:400;font-size:21px;color:var(--bone)}
+
+/* other-towns row + seller path on town pages */
+.town__more{padding:64px 0;background:var(--bone);border-top:1px solid rgba(20,18,15,0.08)}
+.town__more-wrap{max-width:900px;margin:0 auto;padding:0 24px;text-align:center}
+.town__more-links{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}
+.town__more-links a{font-family:var(--ff-body);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:9px 16px;border:1px solid rgba(20,18,15,0.18);border-radius:3px;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.town__more-links a:hover{border-color:var(--champagne);background:rgba(181,151,102,0.08)}
+.town__seller{margin:22px auto 0;font-size:14px;color:rgba(245,241,234,0.72)}
+.town__seller a{color:var(--champagne);text-decoration:none;border-bottom:1px solid rgba(181,151,102,0.4)}
+.town__seller a:hover{border-bottom-color:var(--champagne)}
