@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script src="/assets/analytics.js?v=20261224"></script>
+  <script src="/assets/analytics.js?v=20261227"></script>
   <title data-en="Home Search · Bergen County Listings · The SD Group" data-es="Buscar Casa · Listados en Bergen County · The SD Group">Home Search · Bergen County Listings · The SD Group</title>
-  <meta name="description" content="Search active Bergen County listings with Sarah De Jesus of The SD Group. Live MLS listings, saved favorites, and new-listing alerts through the Keller Williams app." />
+  <meta name="description" content="Search active Bergen County listings with Sarah De Jesus of The SD Group. Current listings, saved favorites, and new-listing alerts through the Keller Williams app." />
   <meta name="theme-color" content="#141414" />
   <link rel="canonical" href="https://thesdgroup.co/home-search/" />
   <link rel="alternate" hreflang="en" href="https://thesdgroup.co/home-search/" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The SD Group" />
   <meta property="og:title" content="Home Search · Bergen County Listings · The SD Group" />
-  <meta property="og:description" content="Search active Bergen County listings with Sarah De Jesus. Live MLS listings, saved favorites, and new-listing alerts." />
+  <meta property="og:description" content="Search active Bergen County listings with Sarah De Jesus. Current listings, saved favorites, and new-listing alerts." />
   <meta property="og:url" content="https://thesdgroup.co/home-search/" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="es_US" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/assets/styles.css?v=20261224" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261227" />
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
@@ -42,15 +42,15 @@
         <div class="hero-light__eyebrow eyebrow">
           <span data-en="Home Search" data-es="Buscar Casa">HOME SEARCH</span>
         </div>
-        <h1 data-en="Every active listing in Bergen County, in one place." data-es="Todos los listados activos de Bergen County, en un solo lugar.">Every active listing in Bergen County, in one place.</h1>
-        <p class="hero-light__sub" data-en="Browse live MLS listings, save your favorites, and get notified the moment something new hits the market, with Sarah guiding you the whole way." data-es="Explora listados en vivo del MLS, guarda tus favoritas y recibe aviso en el momento en que algo nuevo sale al mercado, con Sarah guiándote en todo el camino.">Browse live MLS listings, save your favorites, and get notified the moment something new hits the market, with Sarah guiding you the whole way.</p>
+        <h1 data-en="Search Bergen County listings in one place." data-es="Busca listados de Bergen County en un solo lugar.">Search Bergen County listings in one place.</h1>
+        <p class="hero-light__sub" data-en="Browse current listings, save your favorites, and set up alerts for new ones, with Sarah guiding you the whole way." data-es="Explora listados actuales, guarda tus favoritas y activa alertas para las nuevas, con Sarah guiándote en todo el camino.">Browse current listings, save your favorites, and set up alerts for new ones, with Sarah guiding you the whole way.</p>
 
-        <form class="hs-search" id="searchLaunch" style="margin-top:32px">
+        <form method="post" class="hs-search" id="searchLaunch" style="margin-top:32px">
           <input class="hs-search__input" type="text" name="query" autocomplete="off"
             data-en-placeholder="Search by address, city, or neighborhood" data-es-placeholder="Busca por dirección, ciudad o barrio" placeholder="Search by address, city, or neighborhood" aria-label="Search listings" />
           <button type="submit" class="btn btn--solid" data-en="Search listings →" data-es="Buscar listados →">Search listings →</button>
         </form>
-        <p class="hs-search__note" data-en="Opens your live search in the Keller Williams app, where you can filter, save homes, and set up instant alerts." data-es="Abre tu búsqueda en vivo en la app de Keller Williams, donde puedes filtrar, guardar casas y configurar alertas instantáneas.">Opens your live search in the Keller Williams app, where you can filter, save homes, and set up instant alerts.</p>
+        <p class="hs-search__note" data-en="Opens the listing search in the Keller Williams app, where you can filter, save homes, and set up alerts for new listings." data-es="Abre la búsqueda de listados en la app de Keller Williams, donde puedes filtrar, guardar casas y configurar alertas de casas nuevas.">Opens the listing search in the Keller Williams app, where you can filter, save homes, and set up alerts for new listings.</p>
       </div>
     </section>
 
@@ -71,11 +71,11 @@
       <div class="teaser__wrap" style="grid-template-columns:1fr;text-align:center">
         <div class="teaser__head" style="margin:0 auto;max-width:720px">
           <div class="eyebrow eyebrow--champagne" style="margin-bottom:16px">
-            <span data-en="Live listings" data-es="Listados en vivo">LIVE LISTINGS</span>
+            <span data-en="Current listings" data-es="Listados actuales">CURRENT LISTINGS</span>
           </div>
           <h2 class="display-l" style="color:var(--bone)" data-en="See what's on the market today." data-es="Ve lo que está en el mercado hoy.">See what's on the market today.</h2>
-          <p style="color:rgba(245,241,234,0.8)" data-en="The full, up-to-the-minute MLS lives in the Keller Williams app: photos, open houses, price history, and saved searches, all synced with Sarah so she can move fast when the right home appears." data-es="El MLS completo y actualizado al minuto vive en la app de Keller Williams: fotos, casas abiertas, historial de precios y búsquedas guardadas, todo sincronizado con Sarah para que actúe rápido cuando aparezca la casa correcta.">The full, up-to-the-minute MLS lives in the Keller Williams app: photos, open houses, price history, and saved searches, all synced with Sarah so she can move fast when the right home appears.</p>
-          <a href="#" id="kwLaunch" class="btn" style="margin-top:28px" rel="noopener" data-en="Open the live search →" data-es="Abrir la búsqueda en vivo →">Open the live search →</a>
+          <p style="color:rgba(245,241,234,0.8)" data-en="The Keller Williams app carries the public listing feed: photos, open houses, price history, and saved searches, all shared with Sarah so she can move fast when the right home appears." data-es="La app de Keller Williams tiene el listado público: fotos, casas abiertas, historial de precios y búsquedas guardadas, todo compartido con Sarah para que actúe rápido cuando aparezca la casa correcta.">The Keller Williams app carries the public listing feed: photos, open houses, price history, and saved searches, all shared with Sarah so she can move fast when the right home appears.</p>
+          <a href="#" id="kwLaunch" class="btn" style="margin-top:28px" rel="noopener" data-en="Open the Keller Williams listing search →" data-es="Abrir la búsqueda de listados de Keller Williams →">Open the Keller Williams listing search →</a>
         </div>
       </div>
     </section>
@@ -87,8 +87,8 @@
           <span data-en="Prefer it done for you?" data-es="¿Prefieres que lo hagan por ti?">PREFER IT DONE FOR YOU?</span>
         </div>
         <h2 class="display-l" data-en="Tell Sarah what you're looking for." data-es="Cuéntale a Sarah qué buscas.">Tell Sarah what you're looking for.</h2>
-        <p style="margin:20px 0 32px" data-en="Share a few details and Sarah will hand-pick a shortlist, including quiet, off-market possibilities the public search never shows." data-es="Comparte algunos detalles y Sarah armará una lista seleccionada a mano, incluyendo posibilidades discretas y fuera del mercado que la búsqueda pública nunca muestra.">Share a few details and Sarah will hand-pick a shortlist, including quiet, off-market possibilities the public search never shows.</p>
-        <form class="contact__form" id="searchForm" novalidate>
+        <p style="margin:20px 0 32px" data-en="Share a few details and Sarah will hand-pick a shortlist and walk you through each one." data-es="Comparte algunos detalles y Sarah armará una lista seleccionada a mano y te explicará cada opción.">Share a few details and Sarah will hand-pick a shortlist and walk you through each one.</p>
+        <form method="post" class="contact__form" id="searchForm" novalidate>
           <div class="contact__row">
             <div class="field">
               <label for="s-name" data-en="Name" data-es="Nombre">Name</label>
@@ -148,7 +148,7 @@
   <div data-partial="voice-widget"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="/assets/partials.js?v=20261224"></script>
-  <script src="/assets/site.js?v=20261224"></script>
+  <script src="/assets/partials.js?v=20261227"></script>
+  <script src="/assets/site.js?v=20261227"></script>
 </body>
 </html>
