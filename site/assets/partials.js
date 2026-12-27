@@ -73,7 +73,7 @@
             '<a class="foot__kw" href="https://kw.com/agent/sarah-de-jesus/2000142585" target="_blank" rel="noopener" aria-label="Keller Williams Village Square Realty">' +
               '<img class="foot__kw-img" src="/assets/kw-village-square-realty.png?v=20261227" alt="Keller Williams Village Square Realty" width="309" height="112" loading="lazy" />' +
             '</a>' +
-            '<p class="foot__agent">Sarah De Jesus &middot; NJ REALTOR&reg;</p>' +
+            '<p class="foot__agent" data-en="Sarah De Jesus · NJ REALTOR®" data-es="Sarah De Jesus · REALTOR® en NJ">Sarah De Jesus &middot; NJ REALTOR&reg;</p>' +
             '<p class="foot__tag" data-en="Thoughtful guidance for buyers, sellers, and investors across Bergen County. Bilingual by default." data-es="Orientación cuidadosa para compradores, vendedores e inversionistas en todo el Condado de Bergen. Bilingüe por defecto.">Thoughtful guidance for buyers, sellers, and investors across Bergen County. Bilingual by default.</p>' +
             '<div class="foot__badges" role="group" aria-label="Equal Housing Opportunity and REALTOR®">' +
               '<span class="foot__badge">' +
