@@ -69,19 +69,11 @@
       '<div class="foot__wrap">' +
         '<div class="foot__top">' +
           '<div class="foot__brand">' +
-            '<img class="foot__logo" src="/assets/logo-full.png" alt="The SD Group · The Sarah Dee Group" width="320" height="213" loading="lazy" />' +
+            '<img class="foot__logo" src="/assets/logo-white-clean.png" alt="The SD Group · The Sarah Dee Group" width="320" height="213" loading="lazy" />' +
             '<a class="foot__kw" href="https://kw.com/agent/sarah-de-jesus/2000142585" target="_blank" rel="noopener" aria-label="Keller Williams Village Square Realty">' +
-              '<svg class="foot__kw-svg" viewBox="0 0 322 138" fill="none" aria-hidden="true">' +
-                '<defs><mask id="kwCut">' +
-                  '<rect x="2" y="6" width="82" height="82" rx="4" fill="#fff" />' +
-                  '<text x="43" y="66" text-anchor="middle" font-family="var(--ff-body), Arial, sans-serif" font-weight="700" font-size="50" fill="#000">kw</text>' +
-                '</mask></defs>' +
-                '<rect x="2" y="6" width="82" height="82" rx="4" fill="#FFFFFF" mask="url(#kwCut)" />' +
-                '<text x="96" y="41" font-family="var(--ff-body), Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="0.2" fill="#FFFFFF">VILLAGE SQUARE</text>' +
-                '<text x="96" y="69" font-family="var(--ff-body), Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="0.2" fill="#FFFFFF">REALTY</text>' +
-                '<text x="4" y="127" font-family="var(--ff-body), Arial, sans-serif" font-size="24" letter-spacing="0.4" fill="#FFFFFF"><tspan font-weight="700">KELLER</tspan><tspan font-weight="300">WILLIAMS</tspan><tspan font-weight="700">.</tspan></text>' +
-              '</svg>' +
+              '<img class="foot__kw-img" src="/assets/kw-village-square-realty.png?v=20261227" alt="Keller Williams Village Square Realty" width="309" height="112" loading="lazy" />' +
             '</a>' +
+            '<p class="foot__agent">Sarah De Jesus &middot; NJ REALTOR&reg;</p>' +
             '<p class="foot__tag" data-en="Thoughtful guidance for buyers, sellers, and investors across Bergen County. Bilingual by default." data-es="Orientación cuidadosa para compradores, vendedores e inversionistas en todo el Condado de Bergen. Bilingüe por defecto.">Thoughtful guidance for buyers, sellers, and investors across Bergen County. Bilingual by default.</p>' +
             '<div class="foot__badges" role="group" aria-label="Equal Housing Opportunity and REALTOR®">' +
               '<span class="foot__badge">' +
@@ -115,6 +107,7 @@
             '<h4 data-en="Contact" data-es="Contacto">CONTACT</h4>' +
             '<ul>' +
               '<li><a href="tel:+12013145696">(201) 314-5696</a></li>' +
+              '<li><a href="tel:+12014454300">(201) 445-4300 <span data-en="(office)" data-es="(oficina)">(office)</span></a></li>' +
               '<li><a href="mailto:sdejesus@kw.com">sdejesus@kw.com</a></li>' +
               '<li>74 Godwin Ave, Ridgewood NJ 07450</li>' +
             '</ul>' +
@@ -137,7 +130,7 @@
         '<div class="foot__bottom">' +
           '<div>' +
             '<p>© 2026 The SD Group · <span data-en="A Keller Williams Village Square Realty brand." data-es="Una marca de Keller Williams Village Square Realty.">A Keller Williams Village Square Realty brand.</span></p>' +
-            '<p style="margin-top:6px">NJ REALTOR® #2669265 · <span data-en="Each Keller Williams® office is independently owned and operated." data-es="Cada oficina de Keller Williams® es de propiedad y operación independiente.">Each Keller Williams® office is independently owned and operated.</span></p>' +
+            '<p style="margin-top:6px"><span data-en="Each Keller Williams® office is independently owned and operated." data-es="Cada oficina de Keller Williams® es de propiedad y operación independiente.">Each Keller Williams® office is independently owned and operated.</span></p>' +
           '</div>' +
         '</div>' +
       '</div>' +

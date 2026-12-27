@@ -137,6 +137,9 @@ html[lang="es"] [data-en]:not([data-es]).block{display:none}
 
 .hero-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--gutter)}
 .hero-eyebrow{color:rgba(245,241,234,0.78);margin-bottom:28px}
+.hero-eyebrow__broker{display:block;font-size:14px;font-weight:600;letter-spacing:0.2em;color:rgba(245,241,234,1);margin-bottom:7px}
+.hero-eyebrow__agent{display:block;font-size:11px;font-weight:400;letter-spacing:0.22em;color:rgba(245,241,234,0.72)}
+@media (max-width:640px){.hero-eyebrow__broker{font-size:12px}.hero-eyebrow__agent{font-size:10px}}
 .hero-title{color:var(--bone);font-family:var(--ff-display);font-weight:400;font-size:clamp(44px,6vw,104px);line-height:1.04;letter-spacing:-0.025em;max-width:18ch}
 .hero-sub{color:rgba(245,241,234,0.82);margin-top:24px;font-family:var(--ff-display);font-style:italic;font-weight:400;font-size:clamp(18px,1.8vw,24px);max-width:40ch}
 .hero-ctas{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
@@ -373,7 +376,8 @@ footer{background:var(--deep-ink);color:rgba(245,241,234,0.7);padding:80px 0 40p
 .foot__logo{width:260px;height:auto;margin-bottom:24px;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.4))}
 .foot__kw{display:inline-block;margin:6px 0 4px;opacity:0.95;transition:opacity .4s var(--ease)}
 .foot__kw:hover{opacity:1}
-.foot__kw svg{width:208px;height:auto}
+.foot__kw img.foot__kw-img{display:block;width:208px;height:auto}
+.foot__agent{margin:10px 0 0;font-family:var(--ff-body);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,241,234,0.72)}
 .foot__tag{margin-top:20px;max-width:38ch;font-family:var(--ff-display);font-style:italic;font-weight:400;font-size:17px;color:rgba(245,241,234,0.8)}
 .foot__col h4{color:var(--bone);font-family:var(--ff-body);font-weight:500;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;margin-bottom:18px}
 .foot__col ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
