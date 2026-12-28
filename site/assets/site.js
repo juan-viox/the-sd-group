@@ -13,10 +13,11 @@ var SDG_LEADS_ENDPOINT = (typeof window !== 'undefined' && window.SDG_LEADS_ENDP
   'https://api.thesdgroup.co/api/v1/public/leads';
 
 /* Keller Williams consumer app search URL (live MLS listings + KW-native lead
-   capture). Sarah's consumer app search, pre-scoped by map viewport to Bergen
-   County. Override at runtime via window.SDG_KW_SEARCH_URL. */
+   capture). Scoped by map viewport to the Bergen County boundary, and served
+   from Sarah's branded subdomain so the search is attributed to her.
+   Override at runtime via window.SDG_KW_SEARCH_URL. */
 var SDG_KW_SEARCH_URL = (typeof window !== 'undefined' && window.SDG_KW_SEARCH_URL) ||
-  'https://kw.com/search/1335153741173760?viewport=41.0045707579248%2C-74.1486826389403%2C40.956167752085065%2C-74.22206787758776';
+  'https://sdejesus.kw.com/search/1335153741173760?viewport=41.13447%2C-73.89363%2C40.76203%2C-74.27248';
 
 /* Safety net if the search URL is ever cleared/misconfigured: fall back to
    Sarah's live KW agent site rather than a dead host. */
