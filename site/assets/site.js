@@ -388,6 +388,40 @@ function init(){
     return out;
   }
 
+  /* ---------- PERMISSION TO CALL OR TEXT ----------
+     The checkbox next to a phone field. If a number was given, the lead carries
+     a record of the answer: yes or no, the exact words shown, their version,
+     the page, and the time. Change CONSENT_VERSION whenever the wording in the
+     three forms changes. No number given means there is nothing to record. */
+  var CONSENT_VERSION = '2026-12-28';
+  function phoneConsent(form){
+    var phone = ((form.querySelector('[name="phone"]') || {}).value || '').trim();
+    var box = form.querySelector('[name="phone_consent"]');
+    if (!phone || !box) return null;
+    var label = form.querySelector('[data-consent-text]');
+    return {
+      yes: !!box.checked,
+      phone: phone.slice(0, 40),
+      text: label ? label.textContent.trim() : '',
+      lang: isEs() ? 'ES' : 'EN',
+      page: location.pathname,
+      at: new Date().toISOString()
+    };
+  }
+  function consentRecord(c){
+    if (!c) return '';
+    var out = ['[ permission to call or text ]'];
+    if (c.yes){
+      out.push('YES, box ticked for ' + c.phone);
+      out.push('When: ' + c.at + ' on ' + c.page + ' (' + c.lang + ', wording ' + CONSENT_VERSION + ')');
+      out.push('Wording shown: ' + c.text);
+    } else {
+      out.push('NO, box left empty for ' + c.phone + '. Answer their request, but no marketing calls or texts.');
+      out.push('When: ' + c.at + ' on ' + c.page + ' (' + c.lang + ', wording ' + CONSENT_VERSION + ')');
+    }
+    return '\n\n' + out.join('\n');
+  }
+
   /* Every lead form funnels through here, so campaign attribution is attached
      in one place. analytics.js remembers which campaign first brought this
      person to the site and which one brought them back the day they filled
@@ -413,13 +447,19 @@ function init(){
     /* Not API fields. Pull them off the body before anything can post them. */
     var heard = body.heard;
     var heardLabel = body.heard_label;
+    var consent = body.phone_consent;
     delete body.heard;
     delete body.heard_label;
+    delete body.phone_consent;
 
     /* Read attribution in its own try so a failure here cannot also throw
        away the self-reported answer, which does not depend on it. */
     var a = null;
     try { if (typeof window.sdgAttribution === 'function') a = window.sdgAttribution(); } catch (e) {}
+
+    /* The permission record is built first and on its own, so nothing that goes
+       wrong with attribution can cost her the proof of who agreed to what. */
+    var tail = consentRecord(consent);
 
     try {
       /* Only annotate the campaign when the visit actually came from
@@ -452,13 +492,17 @@ function init(){
           lines.push('Came back via: ' + a.last_campaign);
         }
       }
-      if (lines.length){
-        if (a) lines.push('Submitted from: ' + a.page + ' (' + String(a.lang || 'en').toUpperCase() + ')');
-        var msg = (body.message == null ? '' : String(body.message));
-        body.message = (msg + (msg ? '\n\n' : '') +
-          '[ where this lead came from ]\n' + lines.join('\n')).slice(0, 4000);
-      }
+      if (lines.length && a) lines.push('Submitted from: ' + a.page + ' (' + String(a.lang || 'en').toUpperCase() + ')');
+      if (lines.length) tail += '\n\n[ where this lead came from ]\n' + lines.join('\n');
     } catch (e) {}
+
+    /* The API caps message at 4000 characters. Trim the visitor's own text,
+       never the record that follows it. */
+    if (tail){
+      tail = tail.slice(0, 2500);
+      var msg = (body.message == null ? '' : String(body.message)).slice(0, 4000 - tail.length);
+      body.message = (msg + tail).replace(/^\s+/, '');
+    }
 
     return fetch(SDG_LEADS_ENDPOINT, {
       method: 'POST',
@@ -503,6 +547,7 @@ function init(){
         interest: (form.querySelector('[name="interest"]') || {}).value || null,
         message: (form.querySelector('[name="message"]') || {}).value || null,
         source: 'contact-form',
+        phone_consent: phoneConsent(form),
         heard: hf.heard,
         heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
@@ -629,6 +674,7 @@ function init(){
         interest: 'Home search',
         message: (form.querySelector('[name="message"]') || {}).value || null,
         source: 'home-search',
+        phone_consent: phoneConsent(form),
         heard: hf.heard,
         heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
@@ -672,6 +718,7 @@ function init(){
         interest: 'Home valuation',
         message: (isEs() ? 'Solicitud de valuación para: ' : 'Home valuation request for: ') + address.trim(),
         source: 'home-evaluation',
+        phone_consent: phoneConsent(form),
         heard: hf.heard,
         heard_label: hf.heard_label,
         company: (form.querySelector('[name="company"]') || {}).value || null
