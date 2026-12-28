@@ -432,6 +432,7 @@ footer{background:var(--deep-ink);color:rgba(245,241,234,0.7);padding:80px 0 40p
 .hs-search .btn{flex-shrink:0}
 .hs-search__note{margin-top:14px;font-size:13px;color:var(--dim);max-width:560px}
 .hs-map{height:460px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#e8e4dc}
+.hs-map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) brightness(1.06) contrast(.88)}
 .hs-map__hint{text-align:center;margin-top:16px;font-size:13px;color:var(--dim)}
 .leaflet-container{font-family:var(--ff-body)}
 .leaflet-popup-content a{color:var(--champagne);font-weight:500}

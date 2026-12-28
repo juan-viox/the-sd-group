@@ -588,9 +588,11 @@ function init(){
     ];
     var map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true })
       .setView([40.995, -74.155], 12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    /* OpenStreetMap's own tiles: no key needed, the credit has to stay visible.
+       CARTO, used before, began printing "API KEY REQUIRED" across the map. */
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
     TOWNS.forEach(function(t){
       var m = L.circleMarker([t.lat, t.lng], {
