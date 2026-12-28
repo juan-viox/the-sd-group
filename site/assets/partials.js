@@ -154,14 +154,14 @@
       '</div>' +
       '<div class="vg__card vg__card--notice" id="voiceNotice" data-vg="notice" role="dialog" aria-labelledby="voiceNoticeTitle" hidden>' +
         '<p class="vg__title" id="voiceNoticeTitle" tabindex="-1" data-en="Before you start" data-es="Antes de empezar">Before you start</p>' +
-        '<p data-en="This is an AI assistant, not me. What you say or type goes to ElevenLabs, its affiliates and service providers, and the company behind the AI model." data-es="Este es un asistente de IA, no soy yo. Lo que digas o escribas llega a ElevenLabs, a sus filiales y proveedores, y a la empresa del modelo de IA.">This is an AI assistant, not me. What you say or type goes to ElevenLabs, its affiliates and service providers, and the company behind the AI model.</p>' +
+        '<p data-en="This is an AI assistant, not me. What you say or type goes to ElevenLabs, its affiliates and service providers, and the company behind the AI model." data-es="Este es un asistente de IA, no soy yo. Lo que digas o escribas llega a ElevenLabs, a sus empresas afiliadas y proveedores de servicios, y a la empresa del modelo de IA.">This is an AI assistant, not me. What you say or type goes to ElevenLabs, its affiliates and service providers, and the company behind the AI model.</p>' +
         '<p data-en="The audio is not kept. A written transcript is saved for 30 days. Please leave out health, financial, and other private details." data-es="El audio no se guarda. La transcripción escrita se guarda 30 días. Por favor, no incluyas datos de salud, financieros ni otros datos privados.">The audio is not kept. A written transcript is saved for 30 days. Please leave out health, financial, and other private details.</p>' +
         '<p><span data-en="Would you rather talk to me?" data-es="¿Prefieres hablar conmigo?">Would you rather talk to me?</span> <a href="tel:+12013145696">(201) 314-5696</a> · <a href="/privacy/#assistant" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a></p>' +
         '<div class="vg__actions">' +
           '<button type="button" class="vg__btn" data-vg-yes data-en="Agree and continue" data-es="Aceptar y continuar">Agree and continue</button>' +
           '<button type="button" class="vg__btn vg__btn--quiet" data-vg-no data-en="No thanks" data-es="No, gracias">No thanks</button>' +
         '</div>' +
-        '<p class="vg__error" role="alert" data-vg-error hidden data-en="The assistant did not load. Please call or text me instead." data-es="El asistente no se cargó. Por favor, llámame o escríbeme.">The assistant did not load. Please call or text me instead.</p>' +
+        '<p class="vg__error" role="alert" data-vg-error hidden data-en="The assistant did not load. Please call or text me instead." data-es="El asistente no se cargó. Por favor, llámame o mándame un mensaje de texto.">The assistant did not load. Please call or text me instead.</p>' +
       '</div>' +
     '</div>';
 

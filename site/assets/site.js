@@ -64,7 +64,11 @@ function init(){
   }
 
   var initial;
-  try { initial = localStorage.getItem('sdg-lang'); } catch(e){}
+  // A link ending in ?lang=es or ?lang=en wins. Search engines are given these
+  // addresses for every page, so they have to open in that language.
+  var asked = /[?&]lang=(en|es)(?:&|$)/.exec(window.location.search);
+  if (asked) initial = asked[1];
+  if (!initial) try { initial = localStorage.getItem('sdg-lang'); } catch(e){}
   if (!initial) initial = (navigator.language && navigator.language.toLowerCase().indexOf('es') === 0) ? 'es' : 'en';
   applyLang(initial);
   langButtons.forEach(function(b){
