@@ -500,9 +500,11 @@ function init(){
       if (lines.length) tail += '\n\n[ where this lead came from ]\n' + lines.join('\n');
     } catch (e) {}
 
-    /* The API caps message at 4000 characters. Trim the visitor's own text,
-       never the record that follows it. */
-    if (tail){
+    /* The API refuses a message over 4000 characters or a phone over 40, and the
+       visitor would only see an error. Trim their own text to fit, never the
+       record that follows it. */
+    if (body.phone) body.phone = String(body.phone).trim().slice(0, 40);
+    if (tail || body.message){
       tail = tail.slice(0, 2500);
       var msg = (body.message == null ? '' : String(body.message)).slice(0, 4000 - tail.length);
       body.message = (msg + tail).replace(/^\s+/, '');
@@ -637,9 +639,11 @@ function init(){
     ];
     var map = L.map(mapEl, { scrollWheelZoom: false, attributionControl: true })
       .setView([40.995, -74.155], 12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    /* OpenStreetMap's own tiles: no key needed, the credit has to stay visible.
+       CARTO, used before, began printing "API KEY REQUIRED" across the map. */
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     }).addTo(map);
     TOWNS.forEach(function(t){
       var m = L.circleMarker([t.lat, t.lng], {
