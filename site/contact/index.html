@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script src="/assets/analytics.js?v=20261228"></script>
+  <script src="/assets/analytics.js?v=20261228c"></script>
   <title data-en="Contact · The SD Group · Sarah De Jesus" data-es="Contacto · The SD Group · Sarah De Jesus">Contact · The SD Group · Sarah De Jesus</title>
   <meta name="description" content="Contact Sarah De Jesus, bilingual REALTOR® at Keller Williams Village Square Realty, Ridgewood. Mobile, office, email, and 24/7 bilingual voice concierge." />
   <meta name="theme-color" content="#141414" />
@@ -88,7 +88,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/styles.css?v=20261228" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261228c" />
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
@@ -144,7 +144,7 @@
           <div class="contact__row">
             <div class="field">
               <label for="f-name" data-en="Name" data-es="Nombre">Name</label>
-              <input id="f-name" name="name" type="text" required autocomplete="name" />
+              <input id="f-name" name="name" type="text" maxlength="200" required autocomplete="name" />
             </div>
             <div class="field">
               <label for="f-email">Email</label>
@@ -154,7 +154,7 @@
           <div class="contact__row">
             <div class="field">
               <label for="f-phone" data-en="Phone" data-es="Teléfono">Phone</label>
-              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              <input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" />
             </div>
             <div class="field">
               <label for="f-lang" data-en="Preferred language" data-es="Idioma preferido">Preferred language</label>
@@ -175,7 +175,7 @@
           </div>
           <div class="field">
             <label for="f-message" data-en="Message" data-es="Mensaje">Message</label>
-            <textarea id="f-message" name="message" rows="4"></textarea>
+            <textarea id="f-message" name="message" rows="4" maxlength="3000"></textarea>
           </div>
           <div class="field">
             <label for="f-heard" data-en="How did you find me?" data-es="¿Cómo me encontraste?">How did you find me?</label>
@@ -197,8 +197,13 @@
             <label for="f-heard-other" data-en="Tell me more" data-es="Cuéntame más">Tell me more</label>
             <input id="f-heard-other" name="heard_other" type="text" maxlength="120" data-en-placeholder="Where exactly?" data-es-placeholder="¿Dónde exactamente?" placeholder="Where exactly?" />
           </div>
+          <div class="consent">
+            <input id="f-consent" name="phone_consent" type="checkbox" value="yes" />
+            <label for="f-consent" data-consent-text data-en="I agree that Sarah De Jesus of The SD Group may send me marketing calls and texts about buying, selling, or owning a home, at the number I gave, including with an automatic dialing system. I do not have to agree to get help or to buy anything. Message and data rates may apply. Reply STOP to end." data-es="Acepto que Sarah De Jesus de The SD Group me haga llamadas y me envíe mensajes de texto de mercadeo sobre la compra, la venta o la propiedad de una casa, al número que di, incluso con un sistema de marcado automático. No tengo que aceptar para recibir ayuda ni para comprar nada. Pueden aplicar tarifas de mensajes y datos. Responde STOP para cancelar.">I agree that Sarah De Jesus of The SD Group may send me marketing calls and texts about buying, selling, or owning a home, at the number I gave, including with an automatic dialing system. I do not have to agree to get help or to buy anything. Message and data rates may apply. Reply STOP to end.</label>
+          </div>
           <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn--solid contact__submit" data-en="Send message" data-es="Enviar mensaje">Send message</button>
+          <p class="form-note"><span data-en="I use these details to reply and help you. Sending this form does not make me your agent." data-es="Uso estos datos para responderte y ayudarte. Enviar este formulario no me convierte en tu agente.">I use these details to reply and help you. Sending this form does not make me your agent.</span> <a href="/privacy/" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a></p>
         </form>
       </div>
     </section>
@@ -217,6 +222,7 @@
           <input class="hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" data-en="Subscribe" data-es="Suscribirse">Subscribe</button>
         </form>
+        <p class="news__note"><span data-en="Unsubscribe any time." data-es="Cancela cuando quieras.">Unsubscribe any time.</span> <a href="/privacy/" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a></p>
       </div>
     </section>
 
@@ -227,7 +233,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="/assets/partials.js?v=20261228"></script>
-  <script src="/assets/site.js?v=20261228"></script>
+  <script src="/assets/partials.js?v=20261228c"></script>
+  <script src="/assets/site.js?v=20261228c"></script>
 </body>
 </html>

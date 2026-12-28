@@ -131,4 +131,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://thesdgroup.co/neighborhoods/mahwah/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://thesdgroup.co/neighborhoods/mahwah/?lang=es" />
   </url>
+  <url>
+    <loc>https://thesdgroup.co/privacy/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesdgroup.co/privacy/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://thesdgroup.co/privacy/?lang=es" />
+  </url>
 </urlset>

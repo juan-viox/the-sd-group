@@ -131,14 +131,40 @@
           '<div>' +
             '<p>© 2026 The SD Group · <span data-en="A Keller Williams Village Square Realty brand." data-es="Una marca de Keller Williams Village Square Realty.">A Keller Williams Village Square Realty brand.</span></p>' +
             '<p style="margin-top:6px"><span data-en="Each Keller Williams® office is independently owned and operated." data-es="Cada oficina de Keller Williams® es de propiedad y operación independiente.">Each Keller Williams® office is independently owned and operated.</span></p>' +
+            '<p style="margin-top:6px"><a href="/privacy/" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a></p>' +
           '</div>' +
         '</div>' +
       '</div>' +
     '</footer>';
 
-  // ---- VOICE WIDGET ----
+  // ---- VOICE ASSISTANT ----
+  // Nothing from ElevenLabs loads until the visitor has read the notice and
+  // agreed to it. The card below stands in for the widget until then, and the
+  // yes is remembered for this browser tab only. If the assistant's settings
+  // change (recording, how long transcripts are kept, the AI model provider),
+  // this notice and /privacy/ have to change with them.
+  var VOICE_AGENT_ID = 'agent_1201kpe46cqff3fr1bnaa6m59244';
+  var VOICE_OK_KEY = 'sdg-voice-ok';
   var voiceHTML =
-    '<elevenlabs-convai agent-id="agent_1201kpe46cqff3fr1bnaa6m59244"></elevenlabs-convai>';
+    '<div class="vg" id="voiceGate">' +
+      '<div class="vg__card" data-vg="start">' +
+        '<div class="vg__head"><span class="vg__orb" aria-hidden="true"></span>' +
+          '<span data-en="Talk to the SD Group AI concierge" data-es="Habla con el concierge de IA de The SD Group">Talk to the SD Group AI concierge</span></div>' +
+        '<button type="button" class="vg__btn" data-vg-open aria-expanded="false" aria-controls="voiceNotice" data-en="Start conversation" data-es="Iniciar conversación">Start conversation</button>' +
+      '</div>' +
+      '<div class="vg__card vg__card--notice" id="voiceNotice" data-vg="notice" role="dialog" aria-labelledby="voiceNoticeTitle" hidden>' +
+        '<p class="vg__title" id="voiceNoticeTitle" tabindex="-1" data-en="Before you start" data-es="Antes de empezar">Before you start</p>' +
+        '<p data-en="This is an AI assistant, not me. What you say or type goes to ElevenLabs, the company that runs this assistant, to its affiliates and service providers, and to the company behind the AI model." data-es="Este es un asistente de IA, no soy yo. Lo que digas o escribas llega a ElevenLabs, la empresa que opera este asistente, a sus empresas afiliadas y proveedores de servicios, y a la empresa del modelo de IA.">This is an AI assistant, not me. What you say or type goes to ElevenLabs, the company that runs this assistant, to its affiliates and service providers, and to the company behind the AI model.</p>' +
+        '<p data-en="The audio is not kept. A written transcript is saved for 30 days. Please leave out health, financial, and other private details." data-es="El audio no se guarda. La transcripción escrita se guarda 30 días. Por favor, no incluyas datos de salud, financieros ni otros datos privados.">The audio is not kept. A written transcript is saved for 30 days. Please leave out health, financial, and other private details.</p>' +
+        '<p><span data-en="Would you rather talk to me?" data-es="¿Prefieres hablar conmigo?">Would you rather talk to me?</span> <a href="tel:+12013145696">(201) 314-5696</a> · <a href="/privacy/#assistant" data-en="Privacy policy" data-es="Política de privacidad">Privacy policy</a></p>' +
+        '<div class="vg__actions">' +
+          '<button type="button" class="vg__btn" data-vg-yes data-en="Agree and continue" data-es="Aceptar y continuar">Agree and continue</button>' +
+          '<button type="button" class="vg__btn vg__btn--quiet" data-vg-no data-en="No thanks" data-es="No, gracias">No thanks</button>' +
+        '</div>' +
+        '<p class="vg__loading" role="status" data-vg-loading hidden data-en="Connecting to the assistant." data-es="Conectando con el asistente.">Connecting to the assistant.</p>' +
+        '<p class="vg__error" role="alert" data-vg-error hidden data-en="The assistant did not load. Please call or text me instead." data-es="El asistente no se cargó. Por favor, llámame o mándame un mensaje de texto.">The assistant did not load. Please call or text me instead.</p>' +
+      '</div>' +
+    '</div>';
 
   function inject(selector, html){
     var el = document.querySelector('[data-partial="' + selector + '"]');
@@ -150,14 +176,102 @@
   inject('footer', footerHTML);
   inject('voice-widget', voiceHTML);
 
-  // Load the ElevenLabs widget script once
-  if (document.querySelector('[data-partial="voice-widget"]') &&
-      !document.getElementById('eleven-convai-script')) {
-    var s = document.createElement('script');
-    s.id = 'eleven-convai-script';
-    s.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
-    s.async = true;
-    s.type = 'text/javascript';
-    document.body.appendChild(s);
+  // Pinned, because the notice and /privacy/ describe how this version behaves.
+  var VOICE_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.35.0';
+  var voiceScript = null;
+  function loadVoiceScript(){
+    if (!voiceScript) voiceScript = new Promise(function(ok, no){
+      var s = document.createElement('script');
+      s.src = VOICE_SRC;
+      s.async = true;
+      s.onload = ok;
+      s.onerror = function(){ s.remove(); voiceScript = null; no(); };
+      document.body.appendChild(s);
+    });
+    return voiceScript;
+  }
+
+  // Without a user-id the widget builds a lasting ID from the visitor's device
+  // (a browser fingerprint), stores it and sends it to ElevenLabs. A throwaway
+  // number for each page view switches that off.
+  function throwawayId(){
+    var n = new Uint32Array(4);
+    (window.crypto || window.msCrypto).getRandomValues(n);
+    return 'visit-' + Array.prototype.map.call(n, function(x){ return x.toString(36); }).join('');
+  }
+
+  var voiceHost = document.querySelector('[data-partial="voice-widget"]');
+  if (voiceHost){
+    var q = function(sel){ return voiceHost.querySelector(sel); };
+    var gate = q('#voiceGate'), startCard = q('[data-vg="start"]'), notice = q('#voiceNotice');
+    var openBtn = q('[data-vg-open]'), yesBtn = q('[data-vg-yes]');
+    var loadingMsg = q('[data-vg-loading]'), errorMsg = q('[data-vg-error]');
+    var attempt = 0; // goes up whenever the visitor changes their mind, so a late load is ignored
+
+    var busy = function(on){
+      yesBtn.setAttribute('aria-disabled', on ? 'true' : 'false');
+      loadingMsg.hidden = !on;
+    };
+    var remember = function(yes){
+      try { if (yes) sessionStorage.setItem(VOICE_OK_KEY, '1'); else sessionStorage.removeItem(VOICE_OK_KEY); } catch (e) {}
+    };
+    var show = function(open){
+      attempt++;
+      busy(false);
+      errorMsg.hidden = true;
+      startCard.hidden = open;
+      notice.hidden = !open;
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      (open ? q('#voiceNoticeTitle') : openBtn).focus();
+    };
+    var connect = function(expanded){
+      var mine = ++attempt;
+      var fail = function(){
+        if (mine !== attempt) return;
+        remember(false);
+        gate.hidden = false;
+        if (expanded){ busy(false); errorMsg.hidden = false; errorMsg.scrollIntoView({ block: 'nearest' }); }
+      };
+      loadVoiceScript().then(function(){
+        if (mine !== attempt) return;
+        var w = document.createElement('elevenlabs-convai');
+        w.setAttribute('agent-id', VOICE_AGENT_ID);
+        w.setAttribute('user-id', throwawayId());
+        if (expanded) w.setAttribute('default-expanded', 'true');
+        voiceHost.appendChild(w);
+        // The card stays until the widget has really drawn something.
+        var tries = 0;
+        var timer = setInterval(function(){
+          var drawn = w.shadowRoot && w.shadowRoot.querySelector('button');
+          if (mine !== attempt){ clearInterval(timer); w.remove(); return; }
+          if (drawn){
+            clearInterval(timer);
+            remember(true);
+            gate.remove();
+            if (expanded){ w.setAttribute('tabindex', '-1'); w.focus(); }
+          } else if (++tries > 40){
+            clearInterval(timer);
+            w.remove();
+            fail();
+          }
+        }, 250);
+      }).catch(fail);
+    };
+
+    openBtn.addEventListener('click', function(){ show(true); });
+    q('[data-vg-no]').addEventListener('click', function(){ show(false); });
+    yesBtn.addEventListener('click', function(){
+      if (yesBtn.getAttribute('aria-disabled') === 'true') return;
+      errorMsg.hidden = true;
+      busy(true);
+      connect(true);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && gate.isConnected && !notice.hidden) show(false);
+    });
+
+    var agreed = false;
+    try { agreed = sessionStorage.getItem(VOICE_OK_KEY) === '1'; } catch (e) {}
+    if (agreed){ gate.hidden = true; connect(false); }
   }
 })();
